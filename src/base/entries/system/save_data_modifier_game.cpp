@@ -31,6 +31,7 @@ using entry_map_t = std::map<entry_t, entry_set_t>;
 
 namespace base
 {
+    std::string record_name(RaceSys::EGrandPrixRecord);
     entry_map_t load_map();
 
     void entries::system::save_data_modifier_game(CTRPluginFramework::MenuEntry *entry)
@@ -57,7 +58,8 @@ namespace base
                 std::format("{} ({})", g_message_service->get(LMS_MessageID::CoinsCollected), player_flag_save_data.m_flag_data.coins),
                 std::format("{} ({})", g_message_service->get(LMS_MessageID::StreetPassTags), player_flag_save_data.m_flag_data.streetpass_tags),
                 std::format("Title ({})", utils::title_name(player_flag_save_data.m_flag_data.profile_data.get_title())),
-                std::format("{}", g_message_service->get(LMS_MessageID::GrandPrix_2)),
+                std::format("{} Unlocks", g_message_service->get(LMS_MessageID::GrandPrix_2)),
+                std::format("{} Ratings", g_message_service->get(LMS_MessageID::GrandPrix_2)),
                 std::format("{} ({}, {})", g_message_service->get(LMS_MessageID::Region), game_setting->m_country_id, (game_setting->m_simple_address.id & 0xFF0000) >> 16),
                 std::format("Globe ({}, {})", game_setting->m_simple_address.latitude, game_setting->m_simple_address.longitude),
             });
@@ -121,7 +123,7 @@ namespace base
                 }
                 case 6:
                 {
-                    keyboard.GetMessage() += g_message_service->get(LMS_MessageID::GrandPrix_2);
+                    keyboard.GetMessage() += g_message_service->get(LMS_MessageID::GrandPrix_2) + " Unlocks";
 
                     while (true)
                     {
@@ -144,6 +146,100 @@ namespace base
                     break;
                 }
                 case 7:
+                {
+                    while (true)
+                    {
+                        keyboard.GetMessage() = entry->Name() + "\n" + g_message_service->get(LMS_MessageID::GrandPrix_2) + " Ratings";
+
+                        auto options_engine = std::vector<std::string>
+                        {
+                            g_message_service->get(LMS_MessageID::Engine_50cc),
+                            g_message_service->get(LMS_MessageID::Engine_100cc),
+                            g_message_service->get(LMS_MessageID::Engine_150cc),
+                            g_message_service->get(LMS_MessageID::Engine_Mirror),
+                        };
+                        keyboard.Populate(options_engine);
+
+                        auto const choice_engine = keyboard.Open();
+                        if (choice_engine < 0)
+                            break;
+
+                        while (true)
+                        {
+                            keyboard.GetMessage() = entry->Name() + "\n" + g_message_service->get(LMS_MessageID::GrandPrix_2) + " Ratings\n" + options_engine.at(choice_engine);
+
+                            auto options_cup = std::vector<std::string>();
+                            magic_enum::enum_for_each<RaceSys::EGrandPrixID>([&](auto const id)
+                            {
+                                if (id != RaceSys::EGrandPrixID::MAX && id != RaceSys::EGrandPrixID::INVALID)
+                                    options_cup.push_back(std::format("{}", magic_enum::enum_name(id())));
+                            });
+                            keyboard.Populate(options_cup);
+
+                            auto const choice_cup = keyboard.Open();
+                            if (choice_cup < 0)
+                                break;
+
+                            auto &data = g_pointers->m_system_save_data->m_data.m_grand_prix_data.m_grand_prix_cup_data[choice_cup].m_grand_prix_one_data[choice_engine];
+
+                            while (true)
+                            {
+                                keyboard.GetMessage() = entry->Name() + "\n" + g_message_service->get(LMS_MessageID::GrandPrix_2) + " Ratings\n" + options_engine.at(choice_engine) + "\n" + options_cup.at(choice_cup);
+
+                                keyboard.Populate(std::vector<std::string>
+                                {
+                                    std::format("Completed ({})", menu::toggle_name(data.completed)),
+                                    std::format("Record ({})", record_name(static_cast<RaceSys::EGrandPrixRecord>(data.record))),
+                                    std::format("Trophy ({})", magic_enum::enum_name(static_cast<RaceSys::EGrandPrixTrophy>(data.trophy))),
+                                });
+
+                                auto const choice = keyboard.Open();
+                                if (choice < 0)
+                                    break;
+
+                                switch (choice)
+                                {
+                                    case 0: data.completed ^= true; break;
+                                    case 1:
+                                    {
+                                        auto options = std::vector<std::string>();
+                                        magic_enum::enum_for_each<RaceSys::EGrandPrixRecord>([&](auto const id)
+                                        {
+                                            options.push_back(record_name(id()));
+                                        });
+                                        keyboard.Populate(options);
+
+                                        auto const choice = keyboard.Open();
+                                        if (choice < 0)
+                                            break;
+
+                                        data.record = choice;
+                                        break;
+                                    }
+                                    case 2:
+                                    {
+                                        auto options = std::vector<std::string>();
+                                        magic_enum::enum_for_each<RaceSys::EGrandPrixTrophy>([&](auto const id)
+                                        {
+                                            options.push_back(std::string(magic_enum::enum_name(id())));
+                                        });
+                                        keyboard.Populate(options);
+
+                                        auto const choice = keyboard.Open();
+                                        if (choice < 0)
+                                            break;
+
+                                        data.trophy = choice;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    break;
+                }
+                case 8:
                 {
                     keyboard.GetMessage() += g_message_service->get(LMS_MessageID::Region);
 
@@ -181,7 +277,7 @@ namespace base
 
                     break;
                 }
-                case 8:
+                case 9:
                 {
                     keyboard.GetMessage() += "Globe";
 
@@ -207,6 +303,29 @@ namespace base
                     break;
                 }
             }
+        }
+    }
+
+    std::string record_name(RaceSys::EGrandPrixRecord record)
+    {
+        switch (record)
+        {
+        case RaceSys::EGrandPrixRecord::NO_RECORD:
+            return "None";
+        case RaceSys::EGrandPrixRecord::RECORD_1:
+            return "Unused 1";
+        case RaceSys::EGrandPrixRecord::RECORD_2:
+            return "Unused 2";
+        case RaceSys::EGrandPrixRecord::RECORD_3:
+            return "Unused 3";
+        case RaceSys::EGrandPrixRecord::RECORD_1_STAR:
+            return "1 Star";
+        case RaceSys::EGrandPrixRecord::RECORD_2_STAR:
+            return "2 Stars";
+        case RaceSys::EGrandPrixRecord::RECORD_3_STAR:
+            return "3 Stars";
+        default:
+            return "Unknown";
         }
     }
 
