@@ -34,6 +34,7 @@ namespace base
         m_item_limiters_entry(new MenuEntry("Item Limiters", DEFAULT_ENTRY, entries::item::item_limiters_menu)),
         m_item_model_entry(new MenuEntry("Item Model", DEFAULT_ENTRY, entries::item::item_model_menu)),
         m_disable_item_clear_entry(new MenuEntry("Disable Item Clear", DEFAULT_ENTRY, entries::item::disable_item_clear_menu)),
+        m_emulate_item_delay_frame_entry(new MenuEntry("Emulate Item Delay Frame", DEFAULT_ENTRY, entries::item::emulate_item_delay_frame_menu)),
         m_shell_gravity_modifier_entry(new MenuEntry("Shell Gravity Modifier", DEFAULT_ENTRY, entries::item::shell_gravity_modifier_menu)),
         m_shell_stripe_color_modifier_entry(new MenuEntry("Shell Stripe Color Modifier", entries::item::shell_stripe_color_modifier::game, entries::item::shell_stripe_color_modifier::menu)),
         m_item_billboard_entry(new MenuEntry("Item Billboard", DEFAULT_ENTRY)),
@@ -161,6 +162,7 @@ namespace base
             *item += m_item_limiters_entry;
             *item += m_item_model_entry;
             *item += m_disable_item_clear_entry;
+            *item += m_emulate_item_delay_frame_entry;
             *item += m_shell_gravity_modifier_entry;
             *item += m_shell_stripe_color_modifier_entry;
             *item += m_item_billboard_entry;

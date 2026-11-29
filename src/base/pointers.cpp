@@ -120,9 +120,12 @@ namespace base
 			auto Item_ItemObjStar_vtbl = *memory::handle(m_Item_ItemObjStar).as<void ***>();
 			auto Item_ItemObjStar_createInner_hnd = memory::handle(Item_ItemObjStar_vtbl[hooks::ItemObjBase_createInner_index]);
 
+			auto Item_ItemObjBase_calc_hnd = memory::handle(Item_ItemObjStar_vtbl[hooks::Actor_calc_index]);
 			auto Item_ItemObjBase_stateEquipMulti_hnd = memory::handle(Item_ItemObjStar_vtbl[hooks::ItemObjBase_stateEquipMulti_index]);
 
-			m_Item_ItemObjBase_calc = Item_ItemObjStar_vtbl[hooks::Actor_calc_index];
+			m_Item_ItemObjBase_calc = Item_ItemObjBase_calc_hnd.as<decltype(m_Item_ItemObjBase_calc)>();
+			m_Item_ItemObjBase_calcImpl = Item_ItemObjBase_calc_hnd.add(0x8).jmp().as<decltype(m_Item_ItemObjBase_calcImpl)>();
+			m_Item_ItemObjBase_calcRecovery = Item_ItemObjBase_calc_hnd.add(0x58).jmp().as<decltype(m_Item_ItemObjBase_calcRecovery)>();
 			m_Item_ItemObjBase_stateEquipMulti_0x4F8 = Item_ItemObjBase_stateEquipMulti_hnd.add(0x4F8).as<decltype(m_Item_ItemObjBase_stateEquipMulti_0x4F8)>();
 			m_sead_BufferedSafeString_format = Item_ItemObjStar_createInner_hnd.add(0x3C).jmp().as<decltype(m_sead_BufferedSafeString_format)>();
 		});

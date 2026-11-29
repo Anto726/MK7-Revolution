@@ -29,6 +29,12 @@ namespace base
 				static bool recover(Item::ItemDirector *, s32);
 				static bool thunder(Item::ItemDirector *, s32);
 			};
+			
+			struct emulate_item_delay_frame
+			{
+				static bool calc(Item::ItemObjBase *);
+				static void move(Item::ItemObjBase *);
+			};
 
 			struct item_billboard
 			{

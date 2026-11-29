@@ -37,6 +37,8 @@ namespace base
 
 		game::methods::operator_new_t m_operator_new;
 		game::methods::Item_ItemDirector_dropEquip_t m_Item_ItemDirector_dropEquip;
+		game::methods::Item_ItemObjBase_calcImpl_t m_Item_ItemObjBase_calcImpl;
+		game::methods::Item_ItemObjBase_calcRecovery_t m_Item_ItemObjBase_calcRecovery;
 		game::methods::Item_ItemObjBase_stateEquipHang_t m_Item_ItemObjBase_stateEquipHang;
 		game::methods::Item_ItemObjDirectorBase_emitItemImpl_t m_Item_ItemObjDirectorBase_emitItemImpl;
 		game::methods::Item_ItemObjDirectorBase_entryUse_t m_Item_ItemObjDirectorBase_entryUse;

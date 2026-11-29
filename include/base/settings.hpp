@@ -32,6 +32,12 @@ namespace base
 				}
 				disable_item_clear;
 
+				struct emulate_item_delay_frame
+				{
+					u32 frame{ 30 };
+				}
+				emulate_item_delay_frame;
+
 				struct item_drop
 				{
 					enum class mode : u8 { Drop, Pop, } mode{ mode::Pop };

@@ -15,6 +15,7 @@ namespace base
 			};
 
 			static void disable_item_clear_menu(CTRPluginFramework::MenuEntry *);
+			static void emulate_item_delay_frame_menu(CTRPluginFramework::MenuEntry *);
 			static void item_drop_menu(CTRPluginFramework::MenuEntry *);
 			static void item_fixes_menu(CTRPluginFramework::MenuEntry *);
 			static void item_hang_menu(CTRPluginFramework::MenuEntry *);
