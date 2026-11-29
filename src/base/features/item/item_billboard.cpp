@@ -16,7 +16,7 @@ namespace base
         if (g_menu->m_item_billboard_entry->IsActivated() && _this->m_current_life >= 0 && _this->m_is_draw)
         {
             // Rotate items towards the camera
-            g_pointers->m_Util_Math_CopyRotate(&_this->m_draw_mtx, &System::g_root_system->m_scene_manager->m_game_scene->get_camera_engine()->unk_0x7C);
+            g_pointers->m_Util_Math_CopyRotate(&_this->m_draw_mtx, &System::g_root_system->m_scene_manager->m_game_scene->get_camera_engine()->m_billboard_mtx_world_up);
 
             // Squish items horizontally
             _this->m_update_scale = true;
