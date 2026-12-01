@@ -194,6 +194,7 @@ namespace base
 			static void goal_score_modifier(u32 &);
 			static void high_data_rate(u32 &);
 			static void invisibility(Kart::NetData *);
+			static void item_slot_remover(Item::ItemDirector *);
 			static void kart_warp(Kart::NetData *);
 			static mii_matching_viewer_result_t mii_matching_viewer();
 		};

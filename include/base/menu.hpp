@@ -85,6 +85,7 @@ namespace base
         CTRPluginFramework::MenuEntry *m_goal_score_modifier_entry;
         CTRPluginFramework::MenuEntry *m_mii_matching_viewer_entry;
         CTRPluginFramework::MenuEntry *m_mii_dumper_entry;
+        CTRPluginFramework::MenuEntry *m_item_slot_remover_entry;
         CTRPluginFramework::MenuEntry *m_force_replacement_entry;
         CTRPluginFramework::MenuEntry *m_protections_entry;
         CTRPluginFramework::MenuEntry *m_vr_extender_fix_entry;

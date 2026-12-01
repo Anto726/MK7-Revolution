@@ -12,6 +12,13 @@ namespace base::game::item
             Item::eItemSlot item;
         }
         m_item_delimiters;
+
+        struct
+        {
+            u32 count;
+            bool sent;
+        }
+        m_item_slot_remover;
         
         struct
         {
@@ -39,5 +46,5 @@ namespace base::game::item
         }
         m_item_wheel;
     };
-    static_assert(sizeof(kart_item) == 0x7C);
+    static_assert(sizeof(kart_item) == 0x84);
 }

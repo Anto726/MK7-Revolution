@@ -200,8 +200,10 @@ namespace base
 
 			// Item::ItemDirector
 			auto Item_ItemDirector_ItemDirector = Object_CharacterEngine_creator_2.add(0x228).jmp();
+			auto Item_ItemDirector_itemEventRecvHandler_hnd = memory::handle(**Item_ItemDirector_ItemDirector.add(0xEC).as<decltype(m_Item_ItemDirector_itemEventRecvHandler) **>());
 			m_Item_ItemDirector = Item_ItemDirector_ItemDirector.add(0xE8).as<decltype(m_Item_ItemDirector)>();
-			m_Item_ItemDirector_itemEventRecvHandler = **Item_ItemDirector_ItemDirector.add(0xEC).as<decltype(m_Item_ItemDirector_itemEventRecvHandler) **>();
+			m_Item_ItemDirector_itemEventRecvHandler = Item_ItemDirector_itemEventRecvHandler_hnd.as<decltype(m_Item_ItemDirector_itemEventRecvHandler)>();
+			m_Net_NetworkItemEventDataMgr_setSendEvent = Item_ItemDirector_itemEventRecvHandler_hnd.add(0x248).jmp().as<decltype(m_Net_NetworkItemEventDataMgr_setSendEvent)>();
 
 			auto Item_ItemDirector_vtbl = *memory::handle(m_Item_ItemDirector).as<void ***>();
 			auto Item_ItemDirector_createBeforeStructure_hnd = memory::handle(Item_ItemDirector_vtbl[hooks::Director_createBeforeStructure_index]);

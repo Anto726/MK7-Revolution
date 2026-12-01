@@ -410,6 +410,17 @@ namespace base
 				}
 				item_delimiters;
 
+				struct item_slot_remover
+				{
+					u32 delay{ 4 };
+					std::set<Item::eItemSlot> items
+					{
+						Item::eItemSlot::Gesso,
+						Item::eItemSlot::Thunder,
+					};
+				}
+				item_slot_remover;
+
 				struct protections
 				{
 					struct item
