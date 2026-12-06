@@ -61,6 +61,7 @@ namespace base
                 std::format("{} Unlocks", g_message_service->get(LMS_MessageID::GrandPrix_2)),
                 std::format("{} Ratings", g_message_service->get(LMS_MessageID::GrandPrix_2)),
                 std::format("Gyro Usages ({})", std::ranges::fold_left(player_flag_save_data.m_flag_data.gyro_usages, 0, std::plus<>{})),
+                std::format("{}", g_message_service->get(LMS_MessageID::MarioKartChannel)),
                 std::format("{} ({}, {})", g_message_service->get(LMS_MessageID::Region), game_setting->m_country_id, (game_setting->m_simple_address.id & 0xFF0000) >> 16),
                 std::format("Globe ({}, {})", game_setting->m_simple_address.latitude, game_setting->m_simple_address.longitude),
             });
@@ -278,6 +279,33 @@ namespace base
                 }
                 case 9:
                 {
+                    keyboard.GetMessage() += g_message_service->get(LMS_MessageID::MarioKartChannel);
+
+                    while (true)
+                    {
+                        keyboard.Populate(std::vector<std::string>
+                        {
+                            std::format("{} ({})", g_message_service->get(LMS_MessageID::Region), menu::toggle_name(player_flag_save_data.m_flag_data.menu_setting_data.region)),
+                            std::format("{} ({})", g_message_service->get(LMS_MessageID::OnlineStatus), menu::toggle_name(player_flag_save_data.m_flag_data.menu_setting_data.online_status)),
+                            std::format("{} ({})", g_message_service->get(LMS_MessageID::GyroSensor), menu::toggle_name(player_flag_save_data.m_flag_data.menu_setting_data.gyro_sensor)),
+                        });
+
+                        auto const choice = keyboard.Open();
+                        if (choice < 0)
+                            break;
+
+                        switch (choice)
+                        {
+                            case 0: player_flag_save_data.m_flag_data.menu_setting_data.region ^= true; break;
+                            case 1: player_flag_save_data.m_flag_data.menu_setting_data.online_status ^= true; break;
+                            case 2: player_flag_save_data.m_flag_data.menu_setting_data.gyro_sensor ^= true; break;
+                        }
+                    }
+
+                    break;
+                }
+                case 10:
+                {
                     keyboard.GetMessage() += g_message_service->get(LMS_MessageID::Region);
 
                     auto const map = load_map();
@@ -314,7 +342,7 @@ namespace base
 
                     break;
                 }
-                case 10:
+                case 11:
                 {
                     keyboard.GetMessage() += "Globe";
 
