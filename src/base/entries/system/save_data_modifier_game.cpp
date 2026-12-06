@@ -60,6 +60,7 @@ namespace base
                 std::format("Title ({})", utils::title_name(player_flag_save_data.m_flag_data.profile_data.get_title())),
                 std::format("{} Unlocks", g_message_service->get(LMS_MessageID::GrandPrix_2)),
                 std::format("{} Ratings", g_message_service->get(LMS_MessageID::GrandPrix_2)),
+                std::format("Gyro Usages ({})", std::ranges::fold_left(player_flag_save_data.m_flag_data.gyro_usages, 0, std::plus<>{})),
                 std::format("{} ({}, {})", g_message_service->get(LMS_MessageID::Region), game_setting->m_country_id, (game_setting->m_simple_address.id & 0xFF0000) >> 16),
                 std::format("Globe ({}, {})", game_setting->m_simple_address.latitude, game_setting->m_simple_address.longitude),
             });
@@ -241,6 +242,42 @@ namespace base
                 }
                 case 8:
                 {
+                    keyboard.GetMessage() += "Gyro Usages";
+
+                    auto &gyro_usages = player_flag_save_data.m_flag_data.gyro_usages;
+
+                    while (true)
+                    {
+                        auto options = std::vector<std::string>{ "[All]" };
+                        std::for_each(std::begin(gyro_usages), std::end(gyro_usages), [&](auto const &u) { options.push_back(std::format("{}", u)); });
+                        keyboard.Populate(options);
+
+                        auto const choice = keyboard.Open();
+                        if (choice < 0)
+                            break;
+
+                        switch (choice)
+                        {
+                            case 0:
+                            {
+                                auto value = std::remove_cvref_t<decltype(*gyro_usages)>{};
+                                if (keyboard.Open(value, value) == 0)
+                                    std::fill(std::begin(gyro_usages), std::end(gyro_usages), value);
+                                break;
+                            }
+                            default:
+                            {
+                                auto &usage = gyro_usages[choice - 1];
+                                keyboard.Open(usage, usage);
+                                break;
+                            }
+                        }
+                    }
+
+                    break;
+                }
+                case 9:
+                {
                     keyboard.GetMessage() += g_message_service->get(LMS_MessageID::Region);
 
                     auto const map = load_map();
@@ -277,7 +314,7 @@ namespace base
 
                     break;
                 }
-                case 9:
+                case 10:
                 {
                     keyboard.GetMessage() += "Globe";
 
