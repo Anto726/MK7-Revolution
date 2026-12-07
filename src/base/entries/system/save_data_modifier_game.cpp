@@ -37,13 +37,17 @@ namespace base
     void entries::system::save_data_modifier_game(CTRPluginFramework::MenuEntry *entry)
     {
         if (g_pointers->m_system_save_data == nullptr)
+        {
+            CTRPluginFramework::MessageBox(entry->Name(), "Save data not found.")();
             return;
+        }
 
         auto keyboard = CTRPluginFramework::Keyboard();
         keyboard.DisplayTopScreen = true;
         keyboard.IsHexadecimal(false);
 
         auto &player_flag_save_data = g_pointers->m_system_save_data->m_data.m_player_flag_save_data;
+        auto &grand_prix_data = g_pointers->m_system_save_data->m_data.m_grand_prix_data;
         auto const game_setting = System::g_root_system->get_game_setting();
 
         while (true)
@@ -182,7 +186,7 @@ namespace base
                             if (choice_cup < 0)
                                 break;
 
-                            auto &data = g_pointers->m_system_save_data->m_data.m_grand_prix_data.m_grand_prix_cup_data[choice_cup].m_grand_prix_one_data[choice_engine];
+                            auto &data = grand_prix_data.m_grand_prix_cup_data[choice_cup].m_grand_prix_one_data[choice_engine];
 
                             while (true)
                             {
