@@ -92,6 +92,7 @@ namespace base
 
         // System
         CTRPluginFramework::MenuEntry *m_save_data_modifier_entry;
+        CTRPluginFramework::MenuEntry *m_kiosk_save_data_fix_entry;
 
         // UI
         CTRPluginFramework::MenuEntry *m_grand_prix_timer_entry;

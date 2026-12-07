@@ -43,6 +43,7 @@ namespace base
 		m_Net_NetworkFriendsManager_updateFriendInfo_hook("Net::NetworkFriendsManager::updateFriendInfo", g_pointers->m_Net_NetworkFriendsManager_updateFriendInfo, reinterpret_cast<void *>(&hooks::Net_NetworkFriendsManager_updateFriendInfo)),
 		m_Net_NetworkGameMgr_requestGoal_0x4_hook("Net::NetworkGameMgr::requestGoal+0x4", g_pointers->m_Net_NetworkGameMgr_requestGoal_0x4, reinterpret_cast<void *>(&hooks::Net_NetworkGameMgr_requestGoal_0x4)),
 		m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType_hook("Net::NetworkItemSlotMgr::Buffer::setEquipItemType", g_pointers->m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType, reinterpret_cast<void *>(&hooks::Net_NetworkItemSlotMgr_Buffer_setEquipItemType)),
+		m_nn_fs_MountSaveData_hook("nn::fs::MountSaveData", g_pointers->m_nn_fs_MountSaveData, reinterpret_cast<void *>(&hooks::nn_fs_MountSaveData)),
 		m_RaceSys_LapRankChecker_calcLapPosition_hook("RaceSys::LapRankChecker::calcLapPosition_", g_pointers->m_RaceSys_LapRankChecker_calcLapPosition, reinterpret_cast<void *>(&hooks::RaceSys_LapRankChecker_calcLapPosition)),
 		m_sead_BufferedSafeString_format_hook("sead::BufferedSafeString::format", g_pointers->m_sead_BufferedSafeString_format, reinterpret_cast<void *>(&hooks::sead_BufferedSafeString_format)),
 		m_sead_PtrArrayImpl_allocBuffer_hook("sead::PtrArrayImpl::allocBuffer", g_pointers->m_sead_PtrArrayImpl_allocBuffer, reinterpret_cast<void *>(&hooks::sead_PtrArrayImpl_allocBuffer)),
@@ -160,6 +161,7 @@ namespace base
 		m_Net_NetworkFriendsManager_updateFriendInfo_hook.enable();
 		m_Net_NetworkGameMgr_requestGoal_0x4_hook.enable();
 		m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType_hook.enable();
+		m_nn_fs_MountSaveData_hook.enable();
 		m_RaceSys_LapRankChecker_calcLapPosition_hook.enable();
 		m_sead_BufferedSafeString_format_hook.enable();
 		m_sead_PtrArrayImpl_allocBuffer_hook.enable();
@@ -254,6 +256,7 @@ namespace base
 		m_sead_PtrArrayImpl_allocBuffer_hook.disable();
 		m_sead_BufferedSafeString_format_hook.disable();
 		m_RaceSys_LapRankChecker_calcLapPosition_hook.disable();
+		m_nn_fs_MountSaveData_hook.disable();
 		m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType_hook.disable();
 		m_Net_NetworkGameMgr_requestGoal_0x4_hook.disable();
 		m_Net_NetworkFriendsManager_updateFriendInfo_hook.disable();

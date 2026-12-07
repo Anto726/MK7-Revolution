@@ -41,6 +41,7 @@ SOURCES 	:= 	src \
 				src/base/features/kart \
 				src/base/features/mode \
 				src/base/features/network \
+				src/base/features/system \
 				src/base/features/ui \
 				src/base/game/system \
 				src/base/hook_types \
@@ -71,6 +72,7 @@ SOURCES 	:= 	src \
 				src/base/hooks/Net/NetworkFriendsManager \
 				src/base/hooks/Net/NetworkGameMgr \
 				src/base/hooks/Net/NetworkItemSlotMgr/Buffer \
+				src/base/hooks/nn/fs \
 				src/base/hooks/Object/CharacterEngine \
 				src/base/hooks/RaceSys/LapRankChecker \
 				src/base/hooks/RaceSys/ModeManagerRace \

@@ -199,6 +199,11 @@ namespace base
 			static mii_matching_viewer_result_t mii_matching_viewer();
 		};
 
+		struct system
+		{
+			static void kiosk_save_data_fix(s32 &);
+		};
+
 		struct ui
 		{
 			struct enhanced_minimap

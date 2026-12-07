@@ -76,6 +76,7 @@ namespace base
         m_vr_extender_fix_entry(new MenuEntry("VR Extender Fix", entries::network::vr_extender_fix_game)),
 
         m_save_data_modifier_entry(new MenuEntry("Save Data Modifier", nullptr, entries::system::save_data_modifier_game)),
+        m_kiosk_save_data_fix_entry(new MenuEntry("Kiosk Save Data Fix", DEFAULT_ENTRY)),
 
         m_grand_prix_timer_entry(new MenuEntry("Grand Prix Timer", DEFAULT_ENTRY, entries::ui::grand_prix_timer_menu)),
         m_enhanced_minimap_entry(new MenuEntry("Enhanced Minimap", entries::ui::enhanced_minimap::game, entries::ui::enhanced_minimap::menu)),
@@ -139,6 +140,7 @@ namespace base
     {
         auto out = get_all_entries();
 
+        std::erase(out, m_kiosk_save_data_fix_entry);
         std::erase(out, m_rainbow_entry);
         std::erase(out, m_friends_entry);
 
@@ -225,6 +227,7 @@ namespace base
         if (auto system = new MenuFolder("System"))
         {
             *system += m_save_data_modifier_entry;
+            *system += m_kiosk_save_data_fix_entry;
 
             *m_plugin_menu += system;
         }
@@ -261,7 +264,10 @@ namespace base
     }
 
     void menu::finalize()
-    {        
+    {
+        // System
+        m_kiosk_save_data_fix_entry->Enable();
+
         // Base
         m_rainbow_entry->Enable();
         m_friends_entry->Enable();

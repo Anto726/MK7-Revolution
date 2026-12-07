@@ -391,6 +391,11 @@ namespace base
 			m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType = handle.as<decltype(m_Net_NetworkItemSlotMgr_Buffer_setEquipItemType)>();
 		});
 
+		batch.add("nn::fs::MountSaveData", "38 40 2D E9 00 50 A0 E1 60 40 9F E5 08 00 94 E5", [this](memory::handle handle)
+		{
+			m_nn_fs_MountSaveData = handle.as<decltype(m_nn_fs_MountSaveData)>();
+		});
+
 		batch.add("RaceSys::LapRankChecker::calcLapPosition_", "F0 4F 2D E9 01 40 A0 E1 00 50 A0 E1 02 8B 2D ED", [this](memory::handle handle)
 		{
 			m_RaceSys_LapRankChecker_calcLapPosition = handle.as<decltype(m_RaceSys_LapRankChecker_calcLapPosition)>();
