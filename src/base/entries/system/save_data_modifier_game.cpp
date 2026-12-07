@@ -50,6 +50,8 @@ namespace base
         auto &grand_prix_data = g_pointers->m_system_save_data->m_data.m_grand_prix_data;
         auto const game_setting = System::g_root_system->get_game_setting();
 
+        auto main_choice = int{ -1 };
+
         while (true)
         {
         _main:
@@ -69,10 +71,13 @@ namespace base
                 std::format("{} ({}, {})", g_message_service->get(LMS_MessageID::Region), game_setting->m_country_id, (game_setting->m_simple_address.id & 0xFF0000) >> 16),
                 std::format("Globe ({}, {})", game_setting->m_simple_address.latitude, game_setting->m_simple_address.longitude),
             });
+            keyboard.ChangeSelectedEntry(main_choice);
 
             auto const choice = keyboard.Open();
             if (choice < 0)
                 break;
+
+            main_choice = choice;
 
             switch (choice)
             {
