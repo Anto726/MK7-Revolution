@@ -35,7 +35,7 @@ Any version, revision, or region of the game is supported.
 
 - [CTRPluginFramework-BlankTemplate](https://github.com/PabloMK7/CTRPluginFramework-BlankTemplate) (forked to [CTRPluginFramework-RevolutionBase](https://github.com/Anto726/CTRPluginFramework-RevolutionBase))
 - [BigBaseV2](https://github.com/Pocakking/BigBaseV2)
-- [glaze](https://github.com/stephenberry/glaze) (forked to [glaze](https://github.com/Anto726/glaze))
+- [glaze](https://github.com/stephenberry/glaze)
 - [magic_enum](https://github.com/Neargye/magic_enum)
 - [MK7-Memory](https://github.com/mk7re/MK7-Memory)
 
